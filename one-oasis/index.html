@@ -1,10 +1,21 @@
 <!doctype html>
-<html lang="en">
-<head>
+<html lang="en"><head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Explore the One Oasis concept, floor plans, and construction and sales calculators.">
 <title>One Oasis | Luca Mirone</title>
-<script>location.replace('https://one-oasis-hollywood.luca77.chatgpt.site/' + location.hash);</script>
-</head>
-<body><a href="https://one-oasis-hollywood.luca77.chatgpt.site/">Open One Oasis</a></body>
-</html>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#0f1c17;color:#f4f2e8;font:15px system-ui,sans-serif}.shell{height:100vh;height:100dvh;display:flex;flex-direction:column}nav{display:flex;align-items:center;gap:10px;padding:9px max(12px,env(safe-area-inset-left));border-bottom:1px solid #3c5148;flex-wrap:wrap}strong{margin-right:auto}a{color:#e6c588;text-underline-offset:.2em;padding:5px 7px}a[aria-current="page"]{background:#233b31;border-radius:5px}iframe{border:0;width:100%;flex:1 1 auto;min-height:0;background:#0f1c17}a:focus-visible{outline:2px solid #e6c588}
+</style>
+</head><body><main class="shell">
+<nav aria-label="One Oasis views"><strong>One Oasis</strong><a href="#overview" id="overview-link">Overview</a><a href="#floor-plans" id="floor-link">Floor plans</a></nav>
+<iframe id="oasis" title="One Oasis interactive building, walkthrough and calculators" src="https://one-oasis-hollywood.luca77.chatgpt.site/" allow="fullscreen" allowfullscreen></iframe>
+<noscript><p><a href="https://one-oasis-hollywood.luca77.chatgpt.site/floor-plans/">Open the floor plans separately</a></p></noscript>
+</main><script>
+const root='https://one-oasis-hollywood.luca77.chatgpt.site/';
+const f=document.getElementById('oasis'),o=document.getElementById('overview-link'),p=document.getElementById('floor-link');
+let last=root;
+function choose(){const key=location.hash.toLowerCase();const plans=key==='#floor-plans'||key==='#floors';const destination=plans?root+'floor-plans/#floors':(['#sales','#estimate','#details','#explore','#walkthrough','#sources','#questions'].includes(key)?root+key:root);if(destination!==last){f.src=destination;last=destination}o.setAttribute('aria-current',plans?'false':'page');p.setAttribute('aria-current',plans?'page':'false')}
+window.addEventListener('hashchange',choose);choose();
+</script></body></html>
