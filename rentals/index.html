@@ -8,9 +8,37 @@
 <title>Rental Search | Luca Mirone</title>
 <style>
 html,body{margin:0;width:100%;height:100%;background:#f7f6f0}main{height:100vh;height:100dvh}iframe{display:block;border:0;width:100%;height:100%}
+.draft-launch:not([hidden]){position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:2;display:flex;align-items:center;gap:10px;box-sizing:border-box;max-width:calc(100% - 20px);width:max-content;flex-wrap:wrap;padding:10px 14px;border:1px solid #a6b6aa;border-radius:12px;box-shadow:0 5px 18px #19382b33;background:white;color:#183b2e;font:14px system-ui,sans-serif}.draft-launch a{color:#17593e;font-weight:650}.draft-launch button{margin-left:auto;border:0;background:none;color:#183b2e;font:22px/1 system-ui;cursor:pointer}
 </style>
 </head>
 <body>
 <main><iframe title="Rental search intake with Luca Mirone" src="https://rental-intake-review.luca77.chatgpt.site/" allow="clipboard-write https://rental-intake-review.luca77.chatgpt.site"></iframe></main>
+<div class="draft-launch" id="draftLaunch" hidden aria-live="polite">
+<span>Your rental request is saved.</span>
+<a id="draftOpen" href="#">Open draft</a>
+<button id="draftDismiss" type="button" aria-label="Dismiss draft link">×</button>
+</div>
+<script>
+(()=>{
+ const frame=document.querySelector('main>iframe');
+ const allowed=new URL(frame.src).origin;
+ const tag='luca-rental-draft-v1';
+ const box=document.getElementById('draftLaunch'),link=document.getElementById('draftOpen');
+ document.getElementById('draftDismiss').addEventListener('click',()=>{box.hidden=true;link.removeAttribute('href');});
+ window.addEventListener('message',event=>{
+  if(event.origin!==allowed||event.source!==frame.contentWindow)return;
+  const msg=event.data;
+  if(msg?.type!==tag)return;
+  if(msg.action==='hello'){event.source.postMessage({type:tag,action:'available'},allowed);return;}
+  if(msg.action!=='open'||!['text','email'].includes(msg.channel))return;
+  const text=msg.channel==='text',body=msg.body;
+  if(typeof body!=='string'||body.length>1900||!/^(?:[A-Za-z0-9_.!~*'()-]|%[0-9A-Fa-f]{2})*$/.test(body))return;
+  const base=text?'sms:+19173704886':'mailto:luca@grahamgroupfl.com?subject=South%20Florida%20rental%20search%20request';
+  link.href=base+(body?(text?'?body=':'&body=')+body:'');
+  link.textContent=text?'Open Messages':'Open Mail';box.hidden=false;
+  if(msg.auto===true){try{link.click();}catch{}}
+ });
+})();
+</script>
 </body>
 </html>
