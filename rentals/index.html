@@ -33,7 +33,7 @@ html,body{margin:0;width:100%;height:100%;background:#f7f6f0}main{height:100vh;h
   if(msg.action!=='open'||!['text','email'].includes(msg.channel))return;
   const text=msg.channel==='text',body=msg.body;
   if(typeof body!=='string'||body.length>1900||!/^(?:[A-Za-z0-9_.!~*'()-]|%[0-9A-Fa-f]{2})*$/.test(body))return;
-  const base=text?'sms:+19173704886':'mailto:luca@grahamgroupfl.com?subject=South%20Florida%20rental%20search%20request';
+  const base=text?'sms:+19547950147':'mailto:luca@grahamgroupfl.com?subject=South%20Florida%20rental%20search%20request';
   link.href=base+(body?(text?'?body=':'&body=')+body:'');
   link.textContent=text?'Open Messages':'Open Mail';box.hidden=false;
   if(msg.auto===true){try{link.click();}catch{}}
