@@ -2,7 +2,7 @@
 <html lang="it">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta
       name="description"
       content="Consulenza pratica per crescere in nuovi mercati. Supporto strategico per aziende che entrano nel mercato statunitense, valutano opportunità di investimento, costruiscono relazioni affidabili e sviluppano canali di distribuzione internazionali."
@@ -36,652 +36,156 @@
         ad_personalization: "denied"
       });
     </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@300;400;500;600&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="alternate" hreflang="en" href="https://lucamirone.com/advisory/" />
-    <link rel="alternate" hreflang="it" href="https://lucamirone.com/it/advisory/" />
-    <link rel="stylesheet" href="/styles.css?v=consultation-select-height-20260615" />
-    <script src="/it/script.js?v=direct-assessment-2" defer></script>
-    <style>#assessment,#consultation{scroll-margin-top:84px}</style>
+    <link rel="alternate" hreflang="en" href="https://lucamirone.com/advisory/">
+    <link rel="alternate" hreflang="it" href="https://lucamirone.com/it/advisory/">
+    <link rel="alternate" hreflang="x-default" href="https://lucamirone.com/advisory/">
+    <link rel="preload" href="/advisory/meeting-room.jpg" as="image" fetchpriority="high">
+    <link rel="preload" href="/landing/serif.ttf" as="font" type="font/ttf" crossorigin>
+    <link rel="preload" href="/landing/italic.ttf" as="font" type="font/ttf" crossorigin>
+    <link rel="stylesheet" href="/advisory/advisory.css?v=5a46c8bc2d">
+    <script src="/advisory/advisory.js?v=bfaa48ed74" defer></script>
+    <script src="/advisory/analytics.js?v=793b60b5ed" defer></script>
   </head>
-  <body>
-    <header class="site-header">
-      <a class="wordmark" href="/it/" aria-label="Home Luca Mirone">Luca Mirone</a>
-      <nav id="site-nav" aria-label="Navigazione principale">
-        <a href="/it/">Home</a>
+<body id="top">
+<a class="skip" href="#approach">Vai ai servizi di consulenza</a>
+<main>
+  <div class="opening" id="home">
+    <header class="mast wrap">
+      <a class="identity" href="/it/">
+        <span class="signature">Luca Mirone</span>
+        <span class="descriptor">Consulenza d’impresa</span>
+      </a>
+      <nav id="navigation" aria-label="Navigazione principale">
         <a href="#approach">Approccio</a>
-        <a href="#engagement">Servizi</a>
-        <a class="assessment-nav-link" href="#assessment">Assessment iniziale</a>
-        <a href="#contact">Contatti</a>
+        <a href="#client-experience">Testimonianza</a>
+        <a href="#about-luca">Chi sono</a>
+        <a href="#consultation">Contatti</a>
       </nav>
-      <div class="language-switcher" aria-label="Selezione lingua">
-        <a class="language-flag" href="/advisory/" lang="en" hreflang="en" aria-label="English">
-          <svg viewBox="0 0 28 20" aria-hidden="true">
-            <rect width="28" height="20" fill="#fff" />
-            <path d="M0 0h28v2H0zm0 4h28v2H0zm0 4h28v2H0zm0 4h28v2H0zm0 4h28v2H0z" fill="#b22234" />
-            <rect width="12" height="10" fill="#3c3b6e" />
-            <path d="M2 2h1v1H2zm3 0h1v1H5zm3 0h1v1H8zm-6 3h1v1H2zm3 0h1v1H5zm3 0h1v1H8zm-6 3h1v1H2zm3 0h1v1H5zm3 0h1v1H8z" fill="#fff" />
-          </svg>
-        </a>
-        <a class="language-flag active" href="./" lang="it" hreflang="it" aria-label="Italiano" aria-current="page">
-          <svg viewBox="0 0 28 20" aria-hidden="true">
-            <path fill="#009246" d="M0 0h9.34v20H0z" />
-            <path fill="#fff" d="M9.34 0h9.33v20H9.34z" />
-            <path fill="#ce2b37" d="M18.67 0H28v20h-9.33z" />
-          </svg>
-        </a>
+      <div class="switch" role="group" aria-label="Lingua">
+        <a lang="en" href="/advisory/" hreflang="en" aria-label="English">EN</a>
+        <span aria-hidden="true">/</span>
+        <a lang="it" href="/it/advisory/" hreflang="it" aria-label="Italiano" aria-current="true">IT</a>
       </div>
-      <button class="menu-button" aria-expanded="false" aria-controls="site-nav">Menu</button>
-      <a class="button button-outline header-cta" href="#consultation">Avvia una consulenza</a>
+      <button type="button" class="menukey" aria-expanded="false" aria-controls="navigation" aria-label="Menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 8H23"/><path d="M1 16H23"/></svg>
+      </button>
     </header>
-
-    <main id="top">
-      <section id="home" class="hero">
-        <div class="hero-copy reveal">
-          <p class="hero-kicker">Luca Mirone · Business Advisory</p>
-          <h1>Consulenza pratica per crescere in nuovi mercati.</h1>
-          <span class="hero-accent" aria-hidden="true"></span>
-          <p>
-            Supporto strategico per clienti che desiderano entrare in nuovi mercati,
-            valutare opportunità di investimento, costruire relazioni affidabili,
-            rafforzare il posizionamento del proprio brand ed espandersi attraverso
-            canali di distribuzione negli Stati Uniti e nello sviluppo internazionale.
-          </p>
-          <div class="hero-actions">
-            <a class="button button-gold" href="#consultation">Avvia una consulenza</a>
-            <a class="text-link" href="/luca-mirone-contact.vcf" download="luca-mirone-contact.vcf">
-              Scarica contatto <span>→</span>
-            </a>
-          </div>
-          <div class="hero-values" aria-label="Valori della consulenza">
-            <div class="hero-value">
-              <span class="hero-value-icon" aria-hidden="true">
-                <svg viewBox="0 0 48 48" fill="none"><circle cx="17" cy="16" r="6"></circle><circle cx="32" cy="17" r="5"></circle><path d="M6 38v-5a11 11 0 0 1 22 0v5m1-11a9 9 0 0 1 13 8v3"></path></svg>
-              </span>
-              <span>Attenzione personale</span>
-            </div>
-            <div class="hero-value">
-              <span class="hero-value-icon" aria-hidden="true">
-                <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="17"></circle><path d="M7 24h34M24 7c5 5 8 10 8 17s-3 12-8 17c-5-5-8-10-8-17s3-12 8-17Z"></path></svg>
-              </span>
-              <span>Prospettiva internazionale</span>
-            </div>
-            <div class="hero-value">
-              <span class="hero-value-icon" aria-hidden="true">
-                <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="17"></circle><circle cx="24" cy="24" r="9"></circle><circle cx="24" cy="24" r="2"></circle><path d="m24 24 14-14m-6 0h6v6"></path></svg>
-              </span>
-              <span>Azione concreta</span>
-            </div>
-          </div>
-        </div>
-        <div class="hero-visual reveal">
-          <picture>
-            <source media="(max-width: 900px)" srcset="/fort-lauderdale-coastal.png" />
-            <img
-              class="hero-coastal-image"
-              src="/fort-lauderdale-coastal.png"
-              alt="Costa, canali e grattacieli di Fort Lauderdale."
-            />
-          </picture>
-        </div>
-      </section>
-
-      <section id="approach" class="approach">
-        <div class="section-shell approach-main">
-          <div class="approach-copy reveal">
-            <h2>Strategia che muove il business in avanti.</h2>
-            <span class="approach-accent" aria-hidden="true"></span>
-            <p>
-              La consulenza efficace non nasce da modelli generici, ma da una
-              comprensione chiara della realtà del cliente, del mercato e delle
-              persone coinvolte.
-            </p>
-            <p>
-              Il mio approccio combina esperienza imprenditoriale, prospettiva
-              internazionale e capacità pratica di trasformare opportunità complesse
-              in passi concreti.
-            </p>
-            <div class="approach-values">
-              <div class="approach-value"><strong>Ascolto attento</strong><span>Ogni progetto parte da una conversazione strutturata per comprendere obiettivi, priorità, sfide, risorse disponibili e opportunità reali.</span></div>
-              <div class="approach-value"><strong>Analisi mirata</strong><span>Valuto il contesto commerciale, operativo e relazionale per identificare le migliori possibilità di crescita, posizionamento o accesso al mercato.</span></div>
-              <div class="approach-value"><strong>Azione concreta</strong><span>Il risultato è un percorso pratico, con raccomandazioni chiare, prossimi passi e priorità eseguibili.</span></div>
-            </div>
-          </div>
-          <figure class="approach-image reveal">
-            <img
-              src="/advisory-table-market-entry.png"
-              alt="Tavolo di consulenza con documenti per l'ingresso nel mercato, appunti, penne e una tazza di espresso."
-            />
-          </figure>
-        </div>
-      </section>
-
-      <section id="message" class="case-study">
-        <div class="section-shell">
-          <div class="case-heading reveal">
-            <h2>Attenzione personale. Prospettiva internazionale. Azione concreta.</h2>
-          </div>
-          <div class="case-grid">
-            <div class="case-meta reveal">
-              <p>Principi</p>
-              <span>Riservatezza</span>
-              <span>Relazioni</span>
-              <span>Esecuzione</span>
-            </div>
-            <div class="profile-copy reveal">
-              <p>Lavoro con imprenditori, investitori e aziende che cercano un supporto diretto, riservato e orientato ai risultati per affrontare decisioni strategiche, opportunità di mercato e progetti di crescita internazionale.</p>
-              <p>Ogni incarico inizia con ascolto, analisi e comprensione del contesto reale del cliente: obiettivi, priorità, relazioni, mercato, tempi e capacità di esecuzione.</p>
-              <p><strong>Riservatezza.</strong> Ogni relazione professionale richiede fiducia, discrezione e rispetto del contesto personale e commerciale del cliente.</p>
-              <p><strong>Relazioni.</strong> Le opportunità migliori spesso nascono da relazioni solide, credibili e costruite nel tempo.</p>
-              <p><strong>Esecuzione.</strong> Una strategia ha valore solo quando può essere trasformata in azione concreta, misurabile e realistica.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="engagement" class="process">
-        <div class="section-shell process-layout">
-          <div class="process-intro reveal">
-            <p class="process-label">Il percorso</p>
-            <span class="process-label-line" aria-hidden="true"></span>
-            <h2>Un inizio chiaro per ogni incarico.</h2>
-            <span class="process-accent" aria-hidden="true"></span>
-            <p class="process-intro-copy">
-              Ogni collaborazione inizia con un primo passaggio strutturato.
-              L’obiettivo è capire il contesto, identificare le priorità e definire
-              il modo migliore per procedere.
-            </p>
-            <div class="process-support">
-              <span class="process-support-icon" aria-hidden="true">
-                <svg viewBox="0 0 64 64" fill="none"><path d="M17 25 8 32l11 11 8-5m20-13 9 7-11 11-8-5" /><path d="m22 29 7-7c2-2 5-2 7 0l11 11-8 8c-2 2-5 2-7 0L22 31c-1-1-1-2 0-2Z" /><path d="m27 36 5 5m0-10 8 8" /></svg>
-              </span>
-              <p>Personale. Riservato.<br />Allineato ai tuoi obiettivi.</p>
-            </div>
-          </div>
-
-          <div class="engagement-accordion">
-            <details class="engagement-item reveal">
-              <summary>
-                <span class="engagement-icon" aria-hidden="true"><svg viewBox="0 0 72 72" fill="none"><path d="M24 19h-6v43h36V19h-6" /><path d="M29 14h14a4 4 0 0 1 4 4v5H25v-5a4 4 0 0 1 4-4Z" /><path d="m25 34 3 3 6-7m-9 18 3 3 6-7m6-10h8m-8 14h8" /><circle cx="52" cy="54" r="10" class="gold-stroke" /><path d="m47 54 4 4 7-8" class="gold-stroke" /></svg></span>
-                <span class="engagement-summary">
-                  <strong>Assessment iniziale di consulenza</strong>
-                  <small>Condividi obiettivi, tempistiche, opportunità e sfide.</small>
-                  <span class="engagement-learn">Scopri di più <b aria-hidden="true">→</b></span>
-                </span>
-              </summary>
-              <div class="engagement-details">
-                <p>L’Assessment iniziale è pensato per raccogliere informazioni utili prima della prima consulenza. Più il cliente condivide dettagli sul proprio business, sui mercati di interesse, sugli obiettivi e sulle sfide principali, più efficace sarà la conversazione iniziale.</p>
-                <p>Non è necessario compilare ogni sezione per iniziare. Tuttavia, fornire il maggior numero possibile di informazioni aiuta a rendere la prima consulenza più mirata, concreta e produttiva.</p>
-                <button id="assessment-toggle" class="button button-gold assessment-toggle" type="button" aria-expanded="false" aria-controls="initial-advisory-assessment-form">
-                  <span class="assessment-toggle-text">Apri Assessment iniziale</span>
-                  <span class="assessment-toggle-icon" aria-hidden="true">+</span>
-                </button>
-              </div>
-            </details>
-
-            <details class="engagement-item reveal">
-              <summary>
-                <span class="engagement-icon" aria-hidden="true"><svg viewBox="0 0 72 72" fill="none"><path d="M25 29c5 0 9-4 9-9s-4-9-9-9-9 4-9 9 4 9 9 9Zm22 0c5 0 9-4 9-9s-4-9-9-9-9 4-9 9 4 9 9 9Z" /><path d="M10 61V49c0-8 6-14 15-14s15 6 15 14v12m-8 0V49c0-8 6-14 15-14s15 6 15 14v12" /><path d="M27 3h18v9H34l-7 5V3Z" class="gold-stroke" /></svg></span>
-                <span class="engagement-summary">
-                  <strong>Consulenza</strong>
-                  <small>Chiarisci obiettivi, opportunità, ostacoli e prossimi passi.</small>
-                  <span class="engagement-learn">Scopri di più <b aria-hidden="true">→</b></span>
-                </span>
-              </summary>
-              <div class="engagement-details">
-                <p>La consulenza è una conversazione strategica e pratica. Serve a chiarire obiettivi, valutare opportunità, identificare ostacoli e definire i prossimi passi più utili.</p>
-                <p>Può riguardare ingresso in nuovi mercati, distribuzione negli Stati Uniti, sviluppo commerciale, posizionamento del brand, investimenti, relazioni strategiche o valutazione di un’opportunità specifica.</p>
-              </div>
-            </details>
-
-            <details class="engagement-item reveal">
-              <summary>
-                <span class="engagement-icon" aria-hidden="true"><svg viewBox="0 0 72 72" fill="none"><path d="M18 7h27l11 11v47H18V7Z" /><path d="M45 7v12h11M27 32h20M27 43h20M27 54h12" /><circle cx="53" cy="55" r="11" class="gold-stroke" /><path d="m48 55 4 4 7-8" class="gold-stroke" /></svg></span>
-                <span class="engagement-summary">
-                  <strong>Documento di sintesi strategica</strong>
-                  <small>Ricevi osservazioni, raccomandazioni e prossimi passi.</small>
-                  <span class="engagement-learn">Scopri di più <b aria-hidden="true">→</b></span>
-                </span>
-              </summary>
-              <div class="engagement-details">
-                <p>Dopo la consulenza, quando appropriato, può essere preparato un breve documento di sintesi con osservazioni, raccomandazioni e prossimi passi.</p>
-                <p>L’obiettivo non è produrre un report generico, ma fornire una guida pratica che aiuti il cliente a prendere decisioni migliori e procedere con maggiore chiarezza.</p>
-              </div>
-            </details>
-          </div>
-        </div>
-      </section>
-
-      <section id="assessment" class="assessment">
-        <div class="section-shell">
-          <div id="initial-advisory-assessment-form" class="assessment-panel" aria-hidden="true" inert>
-            <div class="assessment-panel-inner">
-              <div class="assessment-toolbar" aria-label="Controlli Assessment">
-                <p><strong>Compila le informazioni che ritieni più rilevanti.</strong> Non è necessario completare ogni campo, ma maggiori dettagli permettono di preparare una prima consulenza più efficace.</p>
-                <div>
-                  <button class="assessment-control" id="expand-assessment" type="button">Espandi tutto</button>
-                  <button class="assessment-control" id="collapse-assessment" type="button">Comprimi tutto</button>
-                </div>
-              </div>
-              <div class="submission-confirmation" id="assessment-submission-confirmation" role="status" hidden>
-                <strong>Assessment inviato.</strong> Grazie. Luca esaminerà le informazioni e risponderà via email.
-              </div>
-              <form id="advisory-assessment" class="assessment-form" action="https://formsubmit.co/Luca@lucamirone.com" method="POST">
-                <input type="hidden" name="_subject" value="Nuovo Assessment iniziale da lucamirone.com" />
-                <input type="hidden" name="_template" value="table" />
-                <input type="hidden" name="_next" value="https://lucamirone.com/it/advisory/?submitted=assessment#assessment" />
-                <input class="form-honey" type="text" name="_honey" tabindex="-1" autocomplete="off" />
-
-                <details class="assessment-group reveal" open>
-                  <summary><span>01</span><strong>Informazioni di contatto</strong><small>Dati necessari per rispondere alla richiesta</small></summary>
-                  <div class="assessment-group-body">
-                    <div class="field-grid">
-                      <label class="field">Nome e cognome<input name="assessment_full_name" autocomplete="name" required /></label>
-                      <label class="field">Azienda<input name="assessment_company" autocomplete="organization" /></label>
-                      <label class="field">Ruolo / Titolo<input name="assessment_role" autocomplete="organization-title" /></label>
-                      <label class="field">Email<input name="email" type="email" autocomplete="email" required /></label>
-                      <label class="field">Telefono<input name="assessment_phone" type="tel" autocomplete="tel" /></label>
-                      <label class="field">Sito web<input name="assessment_website" type="url" placeholder="https://" /></label>
-                      <label class="field">Paese / Città<input name="assessment_location" autocomplete="country-name" /></label>
-                    </div>
-                  </div>
-                </details>
-
-                <details class="assessment-group reveal" open>
-                  <summary><span>02</span><strong>Tipo di richiesta</strong><small>Motivo principale della richiesta</small></summary>
-                  <div class="assessment-group-body">
-                    <fieldset>
-                      <legend>Qual è il motivo principale della richiesta?</legend>
-                      <div class="choice-grid">
-                        <label class="choice"><input type="checkbox" name="assessment_request" value="Ingresso nel mercato statunitense" />Ingresso nel mercato statunitense</label>
-                        <label class="choice"><input type="checkbox" name="assessment_request" value="Espansione internazionale" />Espansione internazionale</label>
-                        <label class="choice"><input type="checkbox" name="assessment_request" value="Sviluppo commerciale" />Sviluppo commerciale</label>
-                        <label class="choice"><input type="checkbox" name="assessment_request" value="Distribuzione" />Distribuzione</label>
-                        <label class="choice"><input type="checkbox" name="assessment_request" value="Posizionamento del brand" />Posizionamento del brand</label>
-                        <label class="choice"><input type="checkbox" name="assessment_request" value="Valutazione di investimento" />Valutazione di investimento</label>
-                        <label class="choice"><input type="checkbox" name="assessment_request" value="Partnership strategiche" />Partnership strategiche</label>
-                        <label class="choice"><input type="checkbox" name="assessment_request" value="Supporto operativo" />Supporto operativo</label>
-                        <label class="choice"><input type="checkbox" name="assessment_request" value="Altro" />Altro</label>
-                      </div>
-                    </fieldset>
-                  </div>
-                </details>
-
-                <details class="assessment-group reveal">
-                  <summary><span>03</span><strong>Settore</strong><small>Settore in cui opera l’azienda</small></summary>
-                  <div class="assessment-group-body">
-                    <fieldset>
-                      <legend>In quale settore opera l’azienda?</legend>
-                      <div class="choice-grid">
-                        <label class="choice"><input type="checkbox" name="assessment_industry" value="Food & Beverage" />Food &amp; Beverage</label>
-                        <label class="choice"><input type="checkbox" name="assessment_industry" value="Real Estate" />Real Estate</label>
-                        <label class="choice"><input type="checkbox" name="assessment_industry" value="Costruzioni" />Costruzioni</label>
-                        <label class="choice"><input type="checkbox" name="assessment_industry" value="Moda" />Moda</label>
-                        <label class="choice"><input type="checkbox" name="assessment_industry" value="Hospitality" />Hospitality</label>
-                        <label class="choice"><input type="checkbox" name="assessment_industry" value="Arte" />Arte</label>
-                        <label class="choice"><input type="checkbox" name="assessment_industry" value="Design italiano" />Design italiano</label>
-                        <label class="choice"><input type="checkbox" name="assessment_industry" value="Yachting" />Yachting</label>
-                        <label class="choice"><input type="checkbox" name="assessment_industry" value="Altro" />Altro</label>
-                      </div>
-                    </fieldset>
-                  </div>
-                </details>
-
-                <details class="assessment-group reveal">
-                  <summary><span>04</span><strong>Mercati di interesse</strong><small>Mercati rilevanti per il progetto</small></summary>
-                  <div class="assessment-group-body">
-                    <fieldset>
-                      <legend>Quali mercati sono rilevanti per il progetto?</legend>
-                      <div class="choice-grid">
-                        <label class="choice"><input type="checkbox" name="assessment_markets" value="Stati Uniti" />Stati Uniti</label>
-                        <label class="choice"><input type="checkbox" name="assessment_markets" value="Italia" />Italia</label>
-                        <label class="choice"><input type="checkbox" name="assessment_markets" value="Europa" />Europa</label>
-                        <label class="choice"><input type="checkbox" name="assessment_markets" value="Nord America" />Nord America</label>
-                        <label class="choice"><input type="checkbox" name="assessment_markets" value="America Latina" />America Latina</label>
-                        <label class="choice"><input type="checkbox" name="assessment_markets" value="Altro" />Altro</label>
-                      </div>
-                    </fieldset>
-                  </div>
-                </details>
-
-                <details class="assessment-group reveal">
-                  <summary><span>05</span><strong>Canali di distribuzione</strong><small>Canali rilevanti per il progetto</small></summary>
-                  <div class="assessment-group-body">
-                    <fieldset>
-                      <legend>Quali canali di distribuzione sono rilevanti per il progetto?</legend>
-                      <div class="choice-grid">
-                        <label class="choice"><input type="checkbox" name="assessment_distribution" value="Retail" />Retail</label>
-                        <label class="choice"><input type="checkbox" name="assessment_distribution" value="E-commerce" />E-commerce</label>
-                        <label class="choice"><input type="checkbox" name="assessment_distribution" value="Wholesale" />Wholesale</label>
-                        <label class="choice"><input type="checkbox" name="assessment_distribution" value="Distributori" />Distributori</label>
-                        <label class="choice"><input type="checkbox" name="assessment_distribution" value="Importatori" />Importatori</label>
-                        <label class="choice"><input type="checkbox" name="assessment_distribution" value="Ristoranti / On-premise" />Ristoranti / On-premise</label>
-                        <label class="choice"><input type="checkbox" name="assessment_distribution" value="GDO / Grande distribuzione" />GDO / Grande distribuzione</label>
-                        <label class="choice"><input type="checkbox" name="assessment_distribution" value="Boutique / Specialty stores" />Boutique / Specialty stores</label>
-                        <label class="choice"><input type="checkbox" name="assessment_distribution" value="Showroom" />Showroom</label>
-                        <label class="choice"><input type="checkbox" name="assessment_distribution" value="Agenti / Rappresentanti" />Agenti / Rappresentanti</label>
-                        <label class="choice"><input type="checkbox" name="assessment_distribution" value="Altro" />Altro</label>
-                      </div>
-                    </fieldset>
-                  </div>
-                </details>
-
-                <details class="assessment-group reveal">
-                  <summary><span>06</span><strong>Obiettivi</strong><small>Risultati principali desiderati</small></summary>
-                  <div class="assessment-group-body">
-                    <label class="field">Quali sono gli obiettivi principali?<textarea name="assessment_objectives" rows="4" placeholder="Descrivi brevemente cosa desideri ottenere: ingresso in un nuovo mercato, crescita delle vendite, ricerca di partner, sviluppo di una rete commerciale, valutazione di un investimento o altro."></textarea></label>
-                  </div>
-                </details>
-
-                <details class="assessment-group reveal">
-                  <summary><span>07</span><strong>Stato attuale del progetto</strong><small>Fase attuale del progetto</small></summary>
-                  <div class="assessment-group-body">
-                    <fieldset>
-                      <legend>A che punto si trova il progetto?</legend>
-                      <div class="choice-grid">
-                        <label class="choice"><input type="checkbox" name="assessment_stage" value="Idea iniziale" />Idea iniziale</label>
-                        <label class="choice"><input type="checkbox" name="assessment_stage" value="Azienda già operativa" />Azienda già operativa</label>
-                        <label class="choice"><input type="checkbox" name="assessment_stage" value="Prodotto già sul mercato" />Prodotto già sul mercato</label>
-                        <label class="choice"><input type="checkbox" name="assessment_stage" value="Presenza internazionale esistente" />Presenza internazionale esistente</label>
-                        <label class="choice"><input type="checkbox" name="assessment_stage" value="Primi contatti già avviati" />Primi contatti già avviati</label>
-                        <label class="choice"><input type="checkbox" name="assessment_stage" value="Necessità di valutazione strategica" />Necessità di valutazione strategica</label>
-                        <label class="choice"><input type="checkbox" name="assessment_stage" value="Altro" />Altro</label>
-                      </div>
-                    </fieldset>
-                  </div>
-                </details>
-
-                <details class="assessment-group reveal">
-                  <summary><span>08</span><strong>Sfide principali</strong><small>Difficoltà e domande aperte</small></summary>
-                  <div class="assessment-group-body">
-                    <label class="field">Quali sono le principali difficoltà o domande aperte?<textarea name="assessment_challenges" rows="4" placeholder="Esempi: accesso al mercato, distribuzione, pricing, logistica, regolamenti, relazioni locali, posizionamento, struttura commerciale, capitale, partner affidabili."></textarea></label>
-                  </div>
-                </details>
-
-                <details class="assessment-group reveal">
-                  <summary><span>09</span><strong>Tempistiche</strong><small>Tempistica desiderata</small></summary>
-                  <div class="assessment-group-body">
-                    <label class="field">Qual è la tempistica desiderata?
-                      <select name="assessment_timeline">
-                        <option value="">Seleziona</option>
-                        <option>Immediata</option><option>Entro 30 giorni</option><option>Entro 3 mesi</option><option>Entro 6 mesi</option><option>Da definire</option>
-                      </select>
-                    </label>
-                  </div>
-                </details>
-
-                <details class="assessment-group reveal">
-                  <summary><span>10</span><strong>Messaggio aggiuntivo</strong><small>Ulteriori informazioni utili</small></summary>
-                  <div class="assessment-group-body">
-                    <label class="field">Aggiungi qualsiasi informazione utile per comprendere meglio la richiesta.<textarea name="assessment_message" rows="5"></textarea></label>
-                  </div>
-                </details>
-
-                <details class="assessment-group assessment-closing reveal" open>
-                  <summary><span>11</span><strong>Invia richiesta</strong><small>Invia le informazioni direttamente a Luca</small></summary>
-                  <div class="assessment-group-body">
-                    <div class="assessment-cta">
-                      <div>
-                        <h3>Invia la richiesta quando sei pronto.</h3>
-                        <p>Le informazioni saranno inviate direttamente a Luca@lucamirone.com.</p>
-                        <p class="microcopy">Sono richiesti solo nome ed email. Compila gli altri campi che ritieni utili.</p>
-                        <label class="form-consent">
-                          <input type="checkbox" name="assessment_terms_consent" value="Accettati Privacy Policy e Termini di Utilizzo" required />
-                          <span>Inviando questo modulo, accetti la <a href="/it/privacy-policy/">Informativa sulla privacy</a> e i <a href="/terms-it.html">Termini di Utilizzo</a>.</span>
-                        </label>
-                      </div>
-                      <button class="button button-gold" type="submit">Invia richiesta</button>
-                    </div>
-                  </div>
-                </details>
-              </form>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="consultation" class="consultation">
-        <div class="consultation-band">
-          <div class="section-shell consultation-band-inner">
-            <div class="consultation-copy reveal">
-              <p class="consultation-eyebrow">CONSULTAZIONE INIZIALE</p>
-              <h2>Parliamo della tua attività ed esploriamo il percorso giusto da seguire.</h2>
-              <p>
-                Compila il breve modulo qui sotto e ti ricontatteremo per fissare un momento comodo per la nostra prima conversazione.
-              </p>
-              <div class="form-progress" aria-hidden="true">
-                <span class="active"></span><span></span><span></span>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="consultation-form-section">
-          <div class="section-shell consultation-form-shell">
-            <div class="consultation-sketch reveal">
-              <img
-                src="/consulting-sketch-trusted-relationships.jpg"
-                alt="Illustrazione Trusted Relationships con taccuino, globo, appunti strategici, skyline, grafici aziendali, penna e dettagli della mappa"
-              />
-            </div>
-            <form
-              id="intake-form"
-              class="intake-form reveal"
-              action="https://formsubmit.co/Luca@lucamirone.com"
-              method="POST"
-            >
-            <input type="hidden" name="_subject" value="Nuova richiesta di consulenza da lucamirone.com" />
-            <input type="hidden" name="_template" value="table" />
-            <input type="hidden" name="_next" value="https://lucamirone.com/it/advisory/?submitted=contact#consultation" />
-            <input class="form-honey" type="text" name="_honey" tabindex="-1" autocomplete="off" />
-            <div class="submission-confirmation" id="contact-submission-confirmation" role="status" hidden>
-              <strong>Messaggio inviato.</strong> Grazie. Luca risponderà via email.
-            </div>
-            <p class="form-privacy-note">
-              <svg aria-hidden="true" viewBox="0 0 32 32">
-                <path d="M16 3.5 26 7v7.8c0 6.1-3.8 11.5-10 13.7C9.8 26.3 6 20.9 6 14.8V7z" />
-                <path d="m11.2 15.6 3.2 3.2 6.7-7" />
-              </svg>
-              <span>Le informazioni saranno mantenute private e utilizzate solo per coordinare la consultazione iniziale. <a href="/it/privacy-policy/">Privacy Policy.</a></span>
-            </p>
-            <div class="form-step active" data-step="1">
-              <p class="consultation-form-label">Fase 1 di 3 · Contatto</p>
-              <div class="consultation-fields">
-                <label>
-                  Nome
-                  <input name="name" autocomplete="name" placeholder="Il tuo nome completo" required />
-                </label>
-                <label>
-                  Email
-                  <input name="email" type="email" autocomplete="email" placeholder="Il tuo indirizzo email" required />
-                </label>
-                <label>
-                  Azienda
-                  <input name="company" autocomplete="organization" placeholder="La tua azienda o organizzazione" />
-                </label>
-              </div>
-              <button class="button button-gold consultation-submit next-step" type="button">
-                <span>Continua</span>
-                <svg aria-hidden="true" viewBox="0 0 24 24">
-                  <path d="M5 12h13" />
-                  <path d="m13 6 6 6-6 6" />
-                </svg>
-              </button>
-            </div>
-            <div class="form-step" data-step="2">
-              <p class="consultation-form-label">Fase 2 di 3 · Opportunità</p>
-              <div class="consultation-fields">
-                <label>
-                  Area
-                  <select name="area" required>
-                    <option value="">Seleziona una voce</option>
-                    <option>Food &amp; Beverage</option>
-                    <option>Immobiliare</option>
-                    <option>Edilizia</option>
-                    <option>Moda</option>
-                    <option>Ospitalità</option>
-                    <option>Arte</option>
-                    <option>Design italiano</option>
-                    <option>Nautica</option>
-                    <option>Import / Export</option>
-                    <option>Beni di lusso</option>
-                    <option>Prodotti di consumo</option>
-                    <option>Servizi professionali</option>
-                    <option>Investimenti / Acquisizioni</option>
-                  </select>
-                </label>
-                <label>
-                  Fase
-                  <select name="stage" required>
-                    <option value="">Seleziona una voce</option>
-                    <option>Esplorazione di un'opportunità</option>
-                    <option>Pianificazione dell'ingresso sul mercato</option>
-                    <option>In fase di crescita</option>
-                    <option>Attività consolidata in espansione</option>
-                    <option>Valutazione di un investimento</option>
-                    <option>Preparazione di una transazione</option>
-                  </select>
-                </label>
-                <label>
-                  Tempistiche
-                  <select name="timeline" required>
-                    <option value="">Seleziona una voce</option>
-                    <option>Immediata</option>
-                    <option>Entro 30 giorni</option>
-                    <option>Entro 3 mesi</option>
-                    <option>Entro 6 mesi</option>
-                    <option>Pianificazione a lungo termine</option>
-                    <option>Solo esplorazione</option>
-                  </select>
-                </label>
-              </div>
-              <div class="form-buttons">
-                <button class="text-button previous-step" type="button">Indietro</button>
-                <button class="button button-gold consultation-submit next-step" type="button">
-                  <span>Continua</span>
-                  <svg aria-hidden="true" viewBox="0 0 24 24">
-                    <path d="M5 12h13" />
-                    <path d="m13 6 6 6-6 6" />
-                  </svg>
-                </button>
-              </div>
-            </div>
-            <div class="form-step" data-step="3">
-              <p class="consultation-form-label">Fase 3 di 3 · Priorità</p>
-              <div class="consultation-fields">
-                <label>
-                  Obiettivi
-                  <textarea name="objectives" rows="4" placeholder="Che cosa vorresti ottenere?" required></textarea>
-                </label>
-                <label>
-                  Messaggio
-                  <textarea name="message" rows="4" placeholder="Condividi qualsiasi altro contesto utile per aiutare Luca a prepararsi."></textarea>
-                </label>
-              </div>
-              <label class="form-consent">
-                <input type="checkbox" name="contact_terms_consent" value="Privacy Policy and Terms of Use accepted" required />
-                <span>Inviando questo modulo, accetti la <a href="/it/privacy-policy/">Informativa sulla privacy</a> e i <a href="/terms-it.html">Termini di Utilizzo</a>.</span>
-              </label>
-              <div class="form-buttons">
-                <button class="text-button previous-step" type="button">Indietro</button>
-                <button class="button button-gold consultation-submit" type="submit">
-                  <span>Richiedi una consultazione</span>
-                  <svg aria-hidden="true" viewBox="0 0 24 24">
-                    <path d="M5 12h13" />
-                    <path d="m13 6 6 6-6 6" />
-                  </svg>
-                </button>
-              </div>
-            </div>
-            <p class="consultation-reply-note">
-              <svg aria-hidden="true" viewBox="0 0 24 24">
-                <path d="M7 3v4M17 3v4M4.5 9.5h15M6 5.5h12a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7.5a2 2 0 0 1 2-2z" />
-              </svg>
-              <span>Risponderemo entro 3 giorni lavorativi.</span>
-            </p>
-            </form>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <section class="closing-section about-luca-section" aria-labelledby="about-luca-heading">
-      <div class="section-shell">
-        <div class="closing-about">
-          <figure class="closing-portrait reveal">
-            <img src="/luca-mirone-portrait.jpg" alt="Ritratto di Luca Mirone" />
-          </figure>
-          <div class="closing-copy reveal">
-            <p class="closing-label">Luca Mirone · Business Advisory</p>
-            <h2 id="about-luca-heading">Consulenza strategica e pratica tra Italia, Stati Uniti e mercati internazionali.</h2>
-            <p>Luca Mirone offre supporto strategico e pratico a imprenditori, investitori e aziende interessate a crescere tra Italia, Stati Uniti e mercati internazionali.</p>
-            <p>Il suo lavoro combina esperienza imprenditoriale diretta, conoscenza del mercato statunitense, sensibilità internazionale e una rete di relazioni costruita nel tempo.</p>
-          </div>
-          <ul class="credibility-list reveal" aria-label="Profilo professionale di Luca Mirone">
-            <li><span class="credibility-check" aria-hidden="true">✓</span><span>Esperienza imprenditoriale diretta</span></li>
-            <li><span class="credibility-check" aria-hidden="true">✓</span><span>Conoscenza del mercato statunitense</span></li>
-            <li><span class="credibility-check" aria-hidden="true">✓</span><span>Sensibilità e prospettiva internazionale</span></li>
-            <li><span class="credibility-check" aria-hidden="true">✓</span><span>Relazioni costruite su credibilità e rispetto</span></li>
-          </ul>
-        </div>
+    <section class="introduction wrap" aria-labelledby="headline">
+      <div class="lead">
+        <h1 id="headline">Tutto comincia <em>da un incontro.</em></h1>
+        <p class="promise"><span class="phrase">Le persone giuste.</span> <span class="phrase">I partner giusti.</span> <span class="phrase">Le opportunità giuste.</span></p>
+        <p class="focus">Affianco investitori, imprenditori <span class="phrase">e marchi internazionali</span> per individuare <span class="phrase">le opportunità</span> <span class="phrase">più promettenti,</span> scegliere <span class="phrase">i partner giusti</span> <span class="phrase">e pianificare</span> l’ingresso <span class="phrase">nel mercato statunitense.</span></p>
+        <a href="#consultation" class="button ivory">Parliamone</a>
       </div>
     </section>
-
-    <footer class="closing-section final-contact-footer">
-      <div class="section-shell">
-        <div id="contact" class="footer-contact-card">
-          <div class="footer-contact-grid">
-            <div class="footer-contact-column footer-brand-column">
-              <a class="footer-brand-name" href="/it/"><span>Luca</span><span>Mirone</span></a>
-              <p class="footer-brand-role">Business Advisory</p>
-              <span class="footer-gold-rule" aria-hidden="true"></span>
-              <p>Advisory aziendale da Fort Lauderdale ai mercati internazionali.</p>
-              <a class="footer-icon-link" href="https://www.linkedin.com/in/lucamirone/" target="_blank" rel="noreferrer" aria-label="Collegati su LinkedIn">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M6.5 8.5h-3v9h3v-9Zm.2-2.8C6.7 4.75 5.93 4 5 4s-1.7.75-1.7 1.7S4.07 7.4 5 7.4s1.7-.75 1.7-1.7Zm14 6.65c0-2.72-1.45-3.98-3.39-3.98-1.56 0-2.26.86-2.65 1.46V8.58h-3v8.92h3v-4.42c0-1.17.22-2.31 1.68-2.31 1.44 0 1.46 1.35 1.46 2.39v4.34h3l-.1-5.15Z" />
-                </svg>
-                <span>Collegati su LinkedIn</span>
-              </a>
-            </div>
-            <div class="footer-contact-column footer-save-column">
-              <div class="footer-save-card">
-                <span class="footer-save-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"></rect><circle cx="9" cy="11" r="2"></circle><path d="M6.5 16c.7-1.5 1.8-2.3 2.5-2.3s1.8.8 2.5 2.3M14 10h4M14 14h3"></path></svg>
-                </span>
-                <h2>Salva Luca Mirone<br />nei tuoi contatti</h2>
-                <p class="footer-save-includes">Telefono · Email · Sito web · LinkedIn<br />inclusi</p>
-                <a class="button footer-download-button" href="/luca-mirone-contact.vcf" download="luca-mirone-contact.vcf" type="text/vcard">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><circle cx="9" cy="11" r="2"></circle><path d="M6.5 16c.7-1.5 1.8-2.3 2.5-2.3s1.8.8 2.5 2.3M14 10h4M14 14h3"></path></svg>
-                  <span>Aggiungi Luca ai Contatti</span>
-                </a>
-                <div class="footer-card-note">
-                  <span class="privacy-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.6 2.8 8.4 7 10 4.2-1.6 7-5.4 7-10V6l-7-3Z"></path><path d="M9 12h6v5H9v-5Zm1-1v-1a2 2 0 0 1 4 0v1"></path></svg></span>
-                  <p>Telefono ed email sono inclusi solo nel contatto digitale per ridurre messaggi indesiderati.</p>
-                </div>
-              </div>
-            </div>
-            <div class="footer-contact-column footer-details-column" aria-label="Dettagli pubblici">
-              <p><span class="detail-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c3 3 4.5 6 4.5 9S15 18 12 21c-3-3-4.5-6-4.5-9S9 6 12 3Z"></path></svg></span><span><strong>www.LucaMirone.com</strong><small>Visita il sito web</small></span></p>
-              <p><span class="detail-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s7-5.1 7-11a7 7 0 1 0-14 0c0 5.9 7 11 7 11Z"></path><circle cx="12" cy="10" r="2.5"></circle></svg></span><span><strong>Fort Lauderdale, Florida</strong><small>Base nel Sud della Florida</small></span></p>
-            </div>
-          </div>
-          <div class="footer-privacy-bar">
-            <span class="privacy-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.6 2.8 8.4 7 10 4.2-1.6 7-5.4 7-10V6l-7-3Z"></path><path d="M9 12h6v5H9v-5Zm1-1v-1a2 2 0 0 1 4 0v1"></path></svg></span>
-            <p>Telefono ed email sono inclusi solo nel contatto digitale per ridurre messaggi indesiderati.</p>
-          </div>
-          <div class="footer-bottom-row">
-            <p>© <span id="year">2026</span> Luca Mirone</p>
-            <a href="/it/privacy-policy/">Informativa sulla privacy</a>
-            <a href="/terms-it.html">Termini di Utilizzo</a>
-            <a href="/it/privacy-policy/#accessibility">Accessibilità</a>
-          </div>
+    <div class="room" aria-hidden="true"></div>
+  </div>
+  <section class="approach" id="approach" tabindex="-1" aria-labelledby="services-heading">
+    <div class="wrap">
+      <div class="method">
+        <h2 id="services-heading">Consulenza per crescere <em>in nuovi mercati.</em></h2>
+        <div class="prose">
+          <p>Affianco chi desidera entrare in nuovi mercati, valutare opportunità di investimento, costruire rapporti di fiducia e rafforzare il posizionamento del proprio marchio. Mi occupo in particolare di distribuzione negli Stati Uniti e di sviluppo commerciale internazionale.</p>
+          <p>Il primo passo è ascoltare. In un colloquio dedicato, cerchiamo di capire insieme di cosa hai bisogno.</p>
+          <p>L’obiettivo è mettere a fuoco l’opportunità, capire quali sono le tue priorità e definire un percorso concreto, tenendo conto delle relazioni su cui possiamo contare, delle condizioni del mercato e delle risorse necessarie.</p>
         </div>
       </div>
-    </footer>
-    <aside id="analytics-consent" class="analytics-consent" aria-label="Preferenze cookie" hidden>
+    </div>
+    <img class="work-photo" src="/advisory/conversation.jpg" alt="" width="1536" height="1024" decoding="async">
+  </section>
+  <section class="story" id="client-experience" tabindex="-1" aria-labelledby="story-heading">
+    <div class="wrap split">
+      <div class="case">
+        <h2 class="overline" id="story-heading">Aprire le porte giuste nel mercato statunitense.</h2>
+        <h3><a href="https://www.supernano.boats/" target="_blank" rel="noopener noreferrer">SuperNano</a></h3>
+        <ul class="scope"><li>Inserimento dei prodotti</li><li>Canali di distribuzione negli Stati Uniti</li><li>Sviluppo del marchio</li></ul>
+      </div>
+      <figure>
+        <blockquote cite="https://lucamirone.com/advisory/#approach"><p>“Per posizionare SuperNano sul mercato statunitense, Luca ha messo le relazioni commerciali al centro della strategia. Grazie al suo lavoro abbiamo individuato nuove opportunità per far conoscere il prodotto e iniziato ad aprire i canali di distribuzione più adatti.”</p></blockquote>
+        <figcaption>Leopoldo Rodriquez · Fondatore<span lang="it" class="translation">Traduzione dall’inglese</span></figcaption>
+      </figure>
+    </div>
+  </section>
+  <section class="profile wrap" id="about-luca" aria-labelledby="name" tabindex="-1">
+    <img class="portrait" src="/advisory/luca-mirone.jpg" width="660" height="990" loading="lazy" decoding="async" alt="Luca Mirone">
+    <div class="bio">
+      <div class="bio-head">
+        <p class="kicker" id="name">Chi è Luca Mirone</p>
+        <h2>Consulenza su misura, visione internazionale, <em>soluzioni concrete.</em></h2>
+      </div>
+      <div class="bio-copy prose">
+        <p>Luca Mirone porta nella consulenza il punto di vista di chi ha fatto impresa in prima persona. Tra l’Italia e gli Stati Uniti ha maturato esperienza nell’ospitalità, nel settore immobiliare, nell’edilizia, nei rapporti con la clientela e nello sviluppo commerciale.</p>
+        <p>Il suo lavoro si fonda sulla fiducia, sulla riservatezza, sul senso pratico e sul rapporto diretto con ogni cliente.</p>
+      </div>
+      <ul class="credentials">
+        <li>Conoscenza dei mercati italiano e statunitense</li>
+        <li>Esperienza diretta in diversi settori</li>
+        <li>Discrezione, affidabilità e senso pratico</li>
+        <li>Attenzione ai rapporti di lungo periodo</li>
+      </ul>
+      <div class="bio-actions">
+        <a class="link" href="https://www.linkedin.com/in/lucamirone/" target="_blank" rel="noopener noreferrer">Collegati su LinkedIn</a>
+        <a class="link" href="/luca-mirone-contact.vcf" download="Luca-Mirone.vcf" type="text/vcard">Salva il mio contatto</a>
+      </div>
+    </div>
+  </section>
+  <section class="inquiry" id="consultation" tabindex="-1" aria-labelledby="invitation">
+    <div class="wrap">
+      <div class="consult-body">
+        <div class="contact-copy prose">
+          <h2 id="invitation">Parliamo <em>del tuo progetto.</em></h2>
+          <p>Se stai valutando un nuovo mercato, un investimento o una possibile collaborazione, mi farebbe piacere conoscere i tuoi progetti.</p>
+          <p>Nel primo incontro cercheremo di capire insieme quali sono le tue esigenze, cosa ha la precedenza e dove il mio contributo può esserti più utile.</p>
+        </div>
+        <div class="brief prose">
+          <p>Dopo il colloquio preparo una breve <em>proposta di consulenza</em> che delinea il lavoro che suggerisco di svolgere, gli aspetti da considerare e le aree su cui concentrarci.</p>
+          <p>La proposta può includere indicazioni strategiche, i prossimi passi e diverse modalità di collaborazione, in base ai tuoi obiettivi, ai tempi e al supporto di cui hai bisogno.</p>
+          <p>Vorrei aiutarti a decidere con serenità come procedere, che si tratti di un progetto specifico, di un affiancamento continuativo o di un parere su una singola questione strategica.</p>
+        </div>
+      </div>
+      <div class="contact-path">
+        <p>Una consulenza su misura, riservata, in linea con i tuoi obiettivi.</p>
+        <button type="button" class="button ivory" id="schedule" aria-haspopup="dialog" aria-controls="appointment">Fissiamo un incontro</button>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap foot">
+    <div class="signature-block">
+      <a class="signature" href="/it/">Luca Mirone</a>
+      <p class="descriptor">Consulenza d’impresa</p>
+      <p>Fort Lauderdale, Florida</p>
+    </div>
+    <div class="foot-links">
+      <nav aria-label="Altri collegamenti">
+        <a href="/it/">Home</a>
+        <a href="/it/contact/" target="_blank" rel="noopener noreferrer">Il mio contatto</a>
+        <a href="#top">Torna su</a>
+      </nav>
+      <nav aria-label="Informazioni sul sito">
+        <a href="/it/privacy-policy/" target="_blank" rel="noopener noreferrer">Privacy</a>
+        <a href="/terms-it.html" target="_blank" rel="noopener noreferrer">Condizioni d’uso</a>
+        <a href="/it/privacy-policy/#accessibility" target="_blank" rel="noopener noreferrer">Accessibilità</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+<dialog id="appointment" aria-labelledby="booking-title" aria-describedby="request-copy">
+  <div class="appointment-card">
+    <button type="button" id="close-dialog" aria-label="Chiudi" autofocus>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4L20 20 M20 4L4 20"/></svg>
+    </button>
+    <h2 id="booking-title">Fissiamo un incontro</h2>
+    <p id="request-copy">Indicami quando ti sarebbe comodo sentirci e in quale fuso orario ti trovi, oppure chiamami. Concorderemo insieme giorno e ora.</p>
+    <div class="choices">
+      <a class="button" id="mail" href="mailto:Luca@lucamirone.com?subject=Richiesta%20di%20un%20primo%20incontro&amp;body=Buongiorno%20Luca%2C%0D%0A%0D%0Ami%20farebbe%20piacere%20parlarle%20del%20mio%20progetto.%20Quando%20potremmo%20sentirci%3F%0D%0A%0D%0A">Scrivimi un’email</a>
+      <a class="button call" href="tel:+19173704886">Chiamami</a>
+    </div>
+    <a class="link" href="/it/contact/" target="_blank" rel="noopener noreferrer">Apri il mio biglietto da visita</a>
+  </div>
+</dialog>
+<aside id="analytics-consent" class="analytics-consent" aria-label="Preferenze cookie" hidden>
       <p>
         Questo sito utilizza Google Analytics solo con il tuo consenso per capire
         come viene visitato e migliorare i contenuti.
@@ -691,14 +195,5 @@
         <button id="accept-analytics" class="button button-gold" type="button">Accetta</button>
       </div>
     </aside>
-  <script>
-    function syncAdvisoryLanguageLinks() {
-      const section = ['#approach','#contact','#consultation','#engagement','#assessment'].includes(location.hash) ? location.hash : '';
-      document.querySelectorAll('.language-flag').forEach(a => { a.hash = section; });
-    }
-    syncAdvisoryLanguageLinks();
-    window.addEventListener('hashchange', syncAdvisoryLanguageLinks);
-    document.querySelector('.assessment-nav-link')?.addEventListener('click', () => requestAnimationFrame(syncAdvisoryLanguageLinks));
-    </script>
-  </body>
+</body>
 </html>
