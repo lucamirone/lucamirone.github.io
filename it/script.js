@@ -134,7 +134,7 @@ function configureFormDelivery() {
     assessmentForm.removeAttribute("novalidate");
     addHiddenField(assessmentForm, "_subject", "New Advisory Assessment from lucamirone.com");
     addHiddenField(assessmentForm, "_template", "table");
-    addHiddenField(assessmentForm, "_next", "https://lucamirone.com/it/?submitted=assessment#assessment");
+    addHiddenField(assessmentForm, "_next", "https://lucamirone.com/it/advisory/?submitted=assessment#assessment");
     if (!assessmentForm.querySelector('[name="_honey"]')) {
       const honey = document.createElement("input");
       honey.className = "form-honey";
@@ -191,7 +191,7 @@ function configureFormDelivery() {
     intakeForm.method = "POST";
     addHiddenField(intakeForm, "_subject", "New Consultation Request from lucamirone.com");
     addHiddenField(intakeForm, "_template", "table");
-    addHiddenField(intakeForm, "_next", "https://lucamirone.com/it/?submitted=contact#consultation");
+    addHiddenField(intakeForm, "_next", "https://lucamirone.com/it/advisory/?submitted=contact#consultation");
     if (!intakeForm.querySelector('[name="_honey"]')) {
       const honey = document.createElement("input");
       honey.className = "form-honey";
