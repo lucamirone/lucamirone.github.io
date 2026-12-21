@@ -216,6 +216,8 @@ h2 em{color:var(--ink-gold)}
 .contact-path{display:flex;justify-content:space-between;align-items:center;gap:28px;padding-block:clamp(29px,2.45vw,62px);margin-top:clamp(38px,3.9vw,78px);border-block:1px solid #f5d7a777}
 .contact-path p{font:italic 500 clamp(25px,2.26vw,48px)/1.16 var(--serif);color:var(--gold);text-wrap:balance}
 .contact-path button{flex:none}
+html:has(#schedule:target){scroll-behavior:auto}
+#schedule:target{scroll-margin-top:32vh;scroll-margin-block:var(--schedule-frame,32svh 0px)}
 .foot{display:flex;align-items:center;justify-content:space-between;padding-block:clamp(32px,2.9vw,66px)}
 .foot .signature{font-size:clamp(38px,3.2vw,68px)}
 .foot .descriptor{margin:.75em 0;font-size:clamp(11px,1vw,20px);font-weight:400}
