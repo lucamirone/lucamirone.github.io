@@ -8,8 +8,13 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/styles.css" />
-    <script src="/app.js" defer></script>
+    <script>
+      if (["lucamirone.com","www.lucamirone.com","lucamirone.github.io"].includes(location.hostname)) {
+        location.replace("https://luca-mirone-analytics.vercel.app/dashboard" + location.hash);
+      }
+    </script>
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./app.js" defer></script>
   </head>
   <body>
     <aside class="sidebar">
@@ -58,7 +63,7 @@
           <h2>Private dashboard access</h2>
           <p>Enter the dashboard credentials configured in Vercel. Credentials stay in this browser session.</p>
         </div>
-        <form id="login-form">
+        <form id="login-form" method="post">
           <label>Username<input id="username" autocomplete="username" required /></label>
           <label>Password<input id="password" type="password" autocomplete="current-password" required /></label>
           <button type="submit">Open dashboard</button>

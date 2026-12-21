@@ -45,7 +45,8 @@
     <link rel="alternate" hreflang="en" href="https://lucamirone.com/advisory/" />
     <link rel="alternate" hreflang="it" href="https://lucamirone.com/it/advisory/" />
     <link rel="stylesheet" href="/styles.css?v=consultation-select-height-20260615" />
-    <script src="/it/script.js?v=advisory-move-1" defer></script>
+    <script src="/it/script.js?v=direct-assessment-2" defer></script>
+    <style>#assessment,#consultation{scroll-margin-top:84px}</style>
   </head>
   <body>
     <header class="site-header">
@@ -53,6 +54,7 @@
       <nav id="site-nav" aria-label="Navigazione principale">
         <a href="/it/">Home</a>
         <a href="#approach">Approccio</a>
+        <a href="#engagement">Servizi</a>
         <a class="assessment-nav-link" href="#assessment">Assessment iniziale</a>
         <a href="#contact">Contatti</a>
       </nav>
@@ -74,7 +76,7 @@
         </a>
       </div>
       <button class="menu-button" aria-expanded="false" aria-controls="site-nav">Menu</button>
-      <a class="button button-outline header-cta" href="#engagement">Avvia una consulenza</a>
+      <a class="button button-outline header-cta" href="#consultation">Avvia una consulenza</a>
     </header>
 
     <main id="top">
@@ -90,7 +92,7 @@
             canali di distribuzione negli Stati Uniti e nello sviluppo internazionale.
           </p>
           <div class="hero-actions">
-            <a class="button button-gold" href="#engagement">Avvia una consulenza</a>
+            <a class="button button-gold" href="#consultation">Avvia una consulenza</a>
             <a class="text-link" href="/luca-mirone-contact.vcf" download="luca-mirone-contact.vcf">
               Scarica contatto <span>→</span>
             </a>
@@ -429,7 +431,7 @@
                         <p class="microcopy">Sono richiesti solo nome ed email. Compila gli altri campi che ritieni utili.</p>
                         <label class="form-consent">
                           <input type="checkbox" name="assessment_terms_consent" value="Accettati Privacy Policy e Termini di Utilizzo" required />
-                          <span>Inviando questo modulo, accetti la <a href="/privacy-policy/">Privacy Policy</a> e i <a href="/terms-it.html">Termini di Utilizzo</a>.</span>
+                          <span>Inviando questo modulo, accetti la <a href="/it/privacy-policy/">Informativa sulla privacy</a> e i <a href="/terms-it.html">Termini di Utilizzo</a>.</span>
                         </label>
                       </div>
                       <button class="button button-gold" type="submit">Invia richiesta</button>
@@ -483,7 +485,7 @@
                 <path d="M16 3.5 26 7v7.8c0 6.1-3.8 11.5-10 13.7C9.8 26.3 6 20.9 6 14.8V7z" />
                 <path d="m11.2 15.6 3.2 3.2 6.7-7" />
               </svg>
-              <span>Le informazioni saranno mantenute private e utilizzate solo per coordinare la consultazione iniziale. <a href="/privacy-policy/">Privacy Policy.</a></span>
+              <span>Le informazioni saranno mantenute private e utilizzate solo per coordinare la consultazione iniziale. <a href="/it/privacy-policy/">Privacy Policy.</a></span>
             </p>
             <div class="form-step active" data-step="1">
               <p class="consultation-form-label">Fase 1 di 3 · Contatto</p>
@@ -581,7 +583,7 @@
               </div>
               <label class="form-consent">
                 <input type="checkbox" name="contact_terms_consent" value="Privacy Policy and Terms of Use accepted" required />
-                <span>Inviando questo modulo, accetti la <a href="/privacy-policy/">Privacy Policy</a> e i <a href="/terms-it.html">Termini di Utilizzo</a>.</span>
+                <span>Inviando questo modulo, accetti la <a href="/it/privacy-policy/">Informativa sulla privacy</a> e i <a href="/terms-it.html">Termini di Utilizzo</a>.</span>
               </label>
               <div class="form-buttons">
                 <button class="text-button previous-step" type="button">Indietro</button>
@@ -672,9 +674,9 @@
           </div>
           <div class="footer-bottom-row">
             <p>© <span id="year">2026</span> Luca Mirone</p>
-            <a href="/privacy-policy/">Privacy Policy</a>
+            <a href="/it/privacy-policy/">Informativa sulla privacy</a>
             <a href="/terms-it.html">Termini di Utilizzo</a>
-            <a href="/privacy-policy/#accessibility">Accessibilità</a>
+            <a href="/it/privacy-policy/#accessibility">Accessibilità</a>
           </div>
         </div>
       </div>
@@ -689,5 +691,14 @@
         <button id="accept-analytics" class="button button-gold" type="button">Accetta</button>
       </div>
     </aside>
+  <script>
+    function syncAdvisoryLanguageLinks() {
+      const section = ['#approach','#contact','#consultation','#engagement','#assessment'].includes(location.hash) ? location.hash : '';
+      document.querySelectorAll('.language-flag').forEach(a => { a.hash = section; });
+    }
+    syncAdvisoryLanguageLinks();
+    window.addEventListener('hashchange', syncAdvisoryLanguageLinks);
+    document.querySelector('.assessment-nav-link')?.addEventListener('click', () => requestAnimationFrame(syncAdvisoryLanguageLinks));
+    </script>
   </body>
 </html>

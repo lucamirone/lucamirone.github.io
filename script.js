@@ -413,7 +413,17 @@ function setAssessmentOpen(open) {
   }
 }
 
+function openLinkedAssessment() {
+  if (!assessmentSection || location.hash !== "#assessment") return;
+  setAssessmentOpen(true);
+  requestAnimationFrame(() => {
+    if (location.hash === "#assessment") assessmentSection.scrollIntoView({block: "start"});
+  });
+}
 setAssessmentOpen(false);
+openLinkedAssessment();
+window.addEventListener("hashchange", openLinkedAssessment);
+window.addEventListener("load", openLinkedAssessment);
 
 const submittedForm = new URLSearchParams(window.location.search).get("submitted");
 if (submittedForm === "assessment") {
@@ -427,6 +437,7 @@ if (submittedForm === "contact") {
 assessmentToggle?.addEventListener("click", () => {
   const open = assessmentToggle.getAttribute("aria-expanded") !== "true";
   setAssessmentOpen(open);
+  if (!open && location.hash === "#assessment") history.replaceState(null, "", location.pathname + location.search);
   if (open) {
     history.replaceState(null, "", "#assessment");
     window.setTimeout(() => assessmentSection?.scrollIntoView({ behavior: "smooth" }), 120);
