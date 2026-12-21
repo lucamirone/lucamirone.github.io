@@ -54,8 +54,8 @@ h1,h2,h3,p{margin:0}h1,h2,h3{font:500 3.34vw/1.08 var(--serif)}
 .path p{font-size:clamp(14px,1.36vw,24px);padding:0 4%;margin-bottom:.45em;text-wrap:balance}
 .path small{color:var(--accent);font-size:clamp(12px,1vw,18px);padding:0 5%;margin-bottom:1.6vw}
 .cta{background:var(--accent,var(--green));color:white;gap:20px;padding:0 2.15vw;min-height:clamp(46px,3.45vw,66px);width:fit-content;margin-top:auto;transition:background .25s}
-.cta i{font:400 1.4em Arial;transition:transform .25s}
-.path:hover .cta,.cta:hover{background:#11352d}.path:hover i,.cta:hover i{transform:translateX(4px)}
+
+.path:hover .cta,.cta:hover{background:#11352d}
 .about{background:var(--sand);padding:2vw 6vw 5vw;text-align:center}
 .bio{max-width:900px;display:flex;align-items:center;gap:4vw;margin:2.2vw auto 0;text-align:left}
 .bio img{width:25%;max-height:295px;object-fit:cover;object-position:50% 22%}
@@ -105,7 +105,7 @@ body[data-choice=biz] header,body[data-choice=biz] footer{background:#061f46;col
 .active .photo img{filter:none}
 .path.active .cta{background:var(--accent);color:var(--paper);border-color:var(--accent)}
 .path.active .cta:hover{filter:brightness(1.2)}
-.path.active .cta i{transform:none}
+
 
 @media(max-width:720px){.paths{gap:1px}.path{padding-bottom:22px}.photo{height:36vw}.icon{height:36px}.path p{font-size:14px}.path small{margin-bottom:12px}}
 
@@ -203,7 +203,7 @@ footer{font-size:10px;letter-spacing:.04em}
 <h2 data-it="Immobili nel sud della Florida"><em>South Florida</em> Real Estate</h2>
 <p data-it="Acquista, vendi o investi in immobili residenziali e commerciali.">Buy, sell or invest in residential and commercial property.</p>
 <small>The Graham Group at The Keyes Company</small>
-<span class="cta"><span data-it="Esplora gli immobili">Explore real estate</span><i>↗</i></span>
+<span class="cta"><span data-it="Esplora gli immobili">Explore real estate</span></span>
 </a>
 <a class="path biz" href="/advisory/" data-advisory target="_blank" rel="noopener">
 <div class="photo"><img src="/landing/advisory.png" alt=""></div>
@@ -211,12 +211,12 @@ footer{font-size:10px;letter-spacing:.04em}
 <h2 data-it="Consulenza internazionale"><em>International</em> Business Advisory</h2>
 <p data-it="Scegli i mercati e i partner giusti per il tuo marchio.">Find the right market and partners for your brand.</p>
 <small data-it="Ingresso nel mercato americano e distribuzione">U.S. market entry and distribution</small>
-<span class="cta"><span data-it="Scopri la consulenza">Explore advisory</span><i>↗</i></span>
+<span class="cta"><span data-it="Scopri la consulenza">Explore advisory</span></span>
 </a>
 </div>
 
 </main>
-<footer id="contact"><a href="/contact/RE/" data-it="Contatti immobiliari">Real estate inquiries ↗</a><span>·</span><a data-service href="/advisory/#consultation" data-it="Consulenza aziendale">Business advisory inquiries ↗</a></footer>
+<footer id="contact"><a href="/contact/RE/" data-it="Contatti immobiliari">Real estate inquiries</a><span>·</span><a data-service href="/advisory/#consultation" data-it="Consulenza aziendale">Business advisory inquiries</a></footer>
 <script>
 const select = s => document.querySelector(s);
 const all = s => document.querySelectorAll(s);
