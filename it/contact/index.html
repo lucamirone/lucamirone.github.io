@@ -56,6 +56,34 @@
           font-size: 15px;
         }
       }
+
+      .qr-action-list .button.re-card {background:#044439;color:#f3d8be;border:1px solid #f3d8be}
+      .qr-action-list .re-card .button-icon {color:inherit;border-color:#f3d8be80}
+      .qr-action-list .re-card svg {width:30px;height:30px}
+      .qr-action-list .re-card:hover,.qr-action-list .re-card:focus-visible {background:#105b4c;outline:2px solid #f3d8be;outline-offset:2px}
+      .qr-action-list .button > .contact-action-content {padding:7px 14px}
+      .qr-action-list .button .contact-action-icon-img {width:32px;height:32px}
+      .qr-action-list .button small {font-size:12px}
+      @media(max-width:760px){
+        .contact-page-clean .qr-contact-layout {grid-template-columns:minmax(0,1fr);padding-block:12px 18px;gap:14px;max-width:470px}
+        .contact-page-clean .qr-contact-hero {min-height:100svh;padding-bottom:0}
+        .contact-page-clean .qr-action-card {order:1;padding:0}
+        .contact-page-clean .qr-contact-identity {order:2;margin:0}
+        .contact-page-clean .qr-privacy-note {margin:0;gap:10px}
+        .contact-page-clean .qr-privacy-note span:last-child {font-size:12px;line-height:1.4}
+        .qr-lock-icon img {width:26px;height:26px}
+        .qr-action-list {gap:clamp(5px,1svh,10px)}
+        .qr-action-list .button {min-height:clamp(44px,7svh,62px);font-size:clamp(12px,3.4vw,15px);letter-spacing:.035em}
+        .qr-action-list .button > .contact-action-content {padding:5px 10px;gap:2px}
+        .qr-action-list .button small {font-size:11px}
+      }
+      @media(min-width:761px){
+        .contact-page-clean .qr-contact-hero {min-height:100svh}
+        .contact-page-clean .qr-contact-layout {padding-block:18px;grid-template-columns:1fr 1.15fr}
+        .qr-action-card {padding:16px}
+        .qr-action-list {gap:8px}
+        .qr-action-list .button {min-height:48px;font-size:13px;letter-spacing:.04em}
+      }
     </style>
     <script src="../../contact.js?v=contact-actions-whatsapp-20260616" defer></script>
   </head>
@@ -108,6 +136,7 @@
             <h2 id="save-card-heading" class="visually-hidden">Azioni di contatto</h2>
             <div class="qr-action-list">
               <a class="button button-gold qr-download-button" href="../../luca-mirone-contact.vcf" download="luca-mirone-contact.vcf" type="text/vcard"><span class="button-icon" aria-hidden="true"><img src="../../icons/contact/contact-card-white.svg" alt="" class="contact-action-icon-img" /></span><span class="contact-action-content">AGGIUNGI LUCA AI CONTATTI <small>Telefono · Email · Sito Web · LinkedIn</small></span></a>
+              <a class="button re-card" href="/contact/RE/"><span class="button-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M2 11 12 3l10 8M5 9v12h14V9M10 21v-7h4v7"/></svg></span><span class="contact-action-content">Contatti immobiliari<small>The Graham Group at The Keyes Company</small></span></a>
               <a class="button button-outline" href="#" data-contact-action="call"><span class="button-icon" aria-hidden="true"><img src="../../icons/contact/phone-icon-reference.png" alt="" class="contact-action-icon-img" /></span><span class="contact-action-content">CHIAMA LUCA</span></a>
               <a class="button button-outline" href="#" data-contact-action="text"><span class="button-icon" aria-hidden="true"><img src="../../icons/contact/text-message.svg" alt="" class="contact-action-icon-img" /></span><span class="contact-action-content">SMS A LUCA</span></a>
               <a class="button button-outline" href="#" data-contact-action="whatsapp"><span class="button-icon" aria-hidden="true"><img src="../../icons/contact/whatsapp-gold.svg" alt="" class="contact-action-icon-img" /></span><span class="contact-action-content">WHATSAPP LUCA</span></a>
