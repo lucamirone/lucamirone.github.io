@@ -14,6 +14,7 @@ document.addEventListener('DOMContentLoaded',function(){
   window.dataLayer=window.dataLayer||[];
   function tag(){window.dataLayer.push(arguments)}
   tag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+  tag('set',{page_title:'Luca Mirone | Real Estate Card IT',site_label:'Real Estate Card IT'});
   tag('js',new Date());
   tag('config',id,{page_title:'Luca Mirone | Real Estate Card IT',site_label:'Real Estate Card IT',page_location:location.origin+location.pathname,card_language:lang,allow_google_signals:false,allow_ad_personalization_signals:false});
   const script=document.createElement('script');script.async=true;script.src='https://www.googletagmanager.com/gtag/js?id='+id;document.head.append(script);
