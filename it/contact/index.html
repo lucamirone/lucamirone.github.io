@@ -1,4 +1,45 @@
-<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Luca Mirone | Biglietto da visita personale</title>
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+ const lang=document.documentElement.lang,it=lang==='it',key='lucamirone-analytics-consent',id='G-TVFMG870PW';
+ const area=document.createElement('div');
+ area.style.cssText='text-align:center;padding:8px;font:14px system-ui;color:#163d36;background:#faf9f5';
+ area.innerHTML='<button type="button" style="font:inherit;background:none;border:none;text-decoration:underline;color:inherit;cursor:pointer">'+(it?'Preferenze cookie':'Cookie preferences')+'</button><div hidden style="position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:10000;width:min(90vw,440px);box-sizing:border-box;padding:16px;background:white;border:1px solid #ccc;border-radius:14px;box-shadow:0 4px 24px #0002">'+(it?'Consentire a Google Analytics di misurare visite e clic su lucamirone.com?':'Allow Google Analytics to measure visits and clicks on lucamirone.com?')+'<br></div>';
+ document.body.append(area);
+ const panel=area.lastElementChild;
+ const label='Personal Contact Card IT';
+ const page={page_title:'Luca Mirone | '+label,page_location:location.origin+location.pathname,page_language:lang,site_label:label};
+ window.dataLayer=window.dataLayer||[];
+ window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};
+ window.gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+ let active=false;
+ function start(){
+  if(active)return;
+  active=true;
+  window.gtag('consent','update',{analytics_storage:'granted'});
+  window.gtag('js',new Date());
+  window.gtag('config',id,{...page,send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false});
+  window.gtag('event','page_view',{...page,send_to:id});
+  const script=document.createElement('script');script.async=true;script.src='https://www.googletagmanager.com/gtag/js?id='+id;document.head.append(script);
+  document.addEventListener('click',e=>{
+   const a=e.target.closest('a');if(!a||a.hasAttribute('lang'))return;
+   const name=a.protocol==='tel:'?'phone_click':a.hostname==='wa.me'?'whatsapp_click':a.protocol==='sms:'?'sms_click':a.protocol==='mailto:'?'email_click':a.hasAttribute('download')?'vcard_download':a.hostname==='lucamirone.keyes.com'?'property_search_click':a.hostname==='www.linkedin.com'?'linkedin_click':a.pathname==='/it/contact/RE/'?'real_estate_card_click':a.pathname==='/it/advisory/'?(a.hash==='#schedule'?'consultation_click':'advisory_click'):a.pathname==='/it/contact/'&&location.pathname==='/it/'?'personal_contact_click':'';
+   if(name)window.gtag('event',name,{...page,send_to:id,method:name.split('_')[0]});
+  },true);
+ }
+ area.firstElementChild.onclick=()=>panel.hidden=!panel.hidden;
+ ['denied','granted'].forEach((v,i)=>{
+  const button=document.createElement('button');button.type='button';button.textContent=(it?['Rifiuta','Accetta']:['Reject','Accept'])[i];
+  button.style.cssText='margin:10px 4px 0;padding:10px 15px;border:0;border-radius:8px;color:white;background:#004f46;cursor:pointer';
+  button.onclick=()=>{try{localStorage.setItem(key,v)}catch{} panel.hidden=true;if(i)start();else if(active){window.gtag('consent','update',{analytics_storage:'denied'});window['ga-disable-'+id]=true;location.reload()}};
+  panel.append(button);
+ });
+ let saved;try{saved=localStorage.getItem(key)}catch{}
+ if(saved==='granted')start();else if(saved!=='denied')panel.hidden=false;
+});
+</script>
+<title>Luca Mirone | Biglietto da visita personale</title>
 <style>@font-face {
   font-family: 'Cormorant Garamond';
   font-style: normal;
