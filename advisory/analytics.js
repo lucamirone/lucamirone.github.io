@@ -40,6 +40,7 @@ function loadGoogleAnalytics() {
   script.src = `https://www.googletagmanager.com/gtag/js?id=${analyticsMeasurementId}`;
   document.head.append(script);
 
+  window.gtag("set", {page_title:reportTitle,site_label:reportLabel});
   window.gtag("js", new Date());
   window.gtag("config", analyticsMeasurementId, {page_title:reportTitle,site_label:reportLabel});
   if (document.documentElement.lang === "en") updateLeadScore("page_view");
