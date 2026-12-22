@@ -23,20 +23,38 @@
     const from = new URL(document.referrer);
     switching = from.origin === location.origin && (from.pathname === '/it' + path || from.pathname === path);
   } catch {}
+  // Send only a fixed event and the card name. No contact data, page URL, referrer,
+  // visitor ID, or cookies. The contact download never waits for a counter response.
+  function record(event) {
+    if (!card || privateSignal || choice === 'denied' || window.top !== window.self) return;
+    const body = [check ? 'check2' : 'view2', card, event].join('|');
+    try {
+      fetch(collector, {method:'POST', mode:'no-cors', credentials:'omit', keepalive:true,
+        referrerPolicy:'no-referrer', cache:'no-store', redirect:'follow', body}).catch(()=>{});
+    } catch {}
+  }
   function countOpen() {
     if (!card || counted || privateSignal || choice === 'denied' || window.top !== window.self ||
         switching || nav?.type === 'reload' || nav?.type === 'back_forward' ||
         document.prerendering || document.visibilityState !== 'visible') return;
     counted = true;
     const linked = document.referrer || location.search || (location.hash && location.hash !== '#visit-check');
-    // Only the fixed page code and one source category are sent. Never send referrer,
-    // page URL, button taps, a cookie, a client ID, or details from the contact itself.
-    const body = [check ? 'check2' : 'view2', card, linked ? 'link' : 'direct'].join('|');
-    try {
-      fetch(collector, {method:'POST', mode:'no-cors', credentials:'omit', keepalive:true,
-        referrerPolicy:'no-referrer', cache:'no-store', redirect:'follow', body}).catch(()=>{});
-    } catch {}
+    record(linked ? 'link' : 'direct');
   }
+
+  // The first Save tap on an eligible open also counts the visit once. Additional
+  // taps and taps after an excluded reload only increase the overall tap total.
+  let tapped = false;
+  if (card) document.addEventListener('click', e => {
+    if (!e.isTrusted || e.defaultPrevented || privateSignal || choice === 'denied' ||
+        window.top !== window.self || document.prerendering || document.visibilityState !== 'visible') return;
+    const a = e.target.closest?.('nav a[download][type="text/vcard"]');
+    if (!a || a.origin !== location.origin ||
+        a.pathname !== (realEstate ? '/contact/RE/Luca-Mirone-Real-Estate.vcf' : '/luca-mirone-contact.vcf')) return;
+    countOpen();
+    record(counted && !tapped ? 'save_first' : 'save_extra');
+    tapped = true;
+  }, true);
 
   // Keep the existing Google Analytics reports and click events opt-in only.
   const label = (realEstate ? 'Real Estate Card ' : 'Personal Contact Card ') + lang.toUpperCase();
@@ -91,7 +109,7 @@
     message.textContent = it ? 'Rispettiamo la richiesta di riservatezza del browser. Il monitoraggio è disattivato.' :
       'Your browser’s privacy setting has turned off counting and Google Analytics.';
   } else if (card) {
-    message.textContent = 'This page counts opens without cookies or visitor IDs. Accept to allow Google Analytics for visits and clicks too. Reject to stop both.';
+    message.textContent = 'We count page opens and Save to Contacts taps without cookies or visitor IDs. Accept to allow Google Analytics too. Reject to stop both.';
   } else {
     message.textContent = it ? 'Consenti a Google Analytics di misurare visite e clic su lucamirone.com?' :
       'Allow Google Analytics to measure visits and clicks on lucamirone.com?';
