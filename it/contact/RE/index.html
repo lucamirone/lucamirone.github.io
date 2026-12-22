@@ -1,4 +1,39 @@
 <!doctype html><html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Luca Mirone • The Keyes Company</title>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+ const lang=document.documentElement.lang,it=lang==='it',key='lucamirone-analytics-consent',id='G-VHWJPKJJX4';
+ const area=document.createElement('div');
+ area.style.cssText='text-align:center;padding:8px;font:14px system-ui;color:#163d36;background:#faf9f5';
+ area.innerHTML='<button type="button" style="font:inherit;background:none;border:none;text-decoration:underline;color:inherit;cursor:pointer">'+(it?'Preferenze cookie':'Cookie preferences')+'</button><div hidden style="position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:10000;width:min(90vw,440px);box-sizing:border-box;padding:16px;background:white;border:1px solid #ccc;border-radius:14px;box-shadow:0 4px 24px #0002">'+(it?'Consentire a Google Analytics di misurare visite e clic su lucamirone.com?':'Allow Google Analytics to measure visits and clicks on lucamirone.com?')+'<br></div>';
+ document.body.append(area);
+ const panel=area.lastElementChild;
+ let active=false;
+ function start(){
+  if(active)return;
+  active=true;
+  window.dataLayer=window.dataLayer||[];
+  function tag(){window.dataLayer.push(arguments)}
+  tag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+  tag('js',new Date());
+  tag('config',id,{page_location:location.origin+location.pathname,card_language:lang,allow_google_signals:false,allow_ad_personalization_signals:false});
+  const script=document.createElement('script');script.async=true;script.src='https://www.googletagmanager.com/gtag/js?id='+id;document.head.append(script);
+  document.addEventListener('click',e=>{
+   const a=e.target.closest('a');if(!a)return;
+   const name=a.protocol==='tel:'?'phone_click':a.hostname==='wa.me'?'whatsapp_click':a.protocol==='sms:'?'sms_click':a.protocol==='mailto:'?'email_click':a.hasAttribute('download')?'vcard_download':a.hostname==='lucamirone.keyes.com'?'property_search_click':'';
+   if(name)tag('event',name,{send_to:id,card_language:lang,method:name.split('_')[0]});
+  },true);
+ }
+ area.firstElementChild.onclick=()=>panel.hidden=!panel.hidden;
+ ['denied','granted'].forEach((v,i)=>{
+  const button=document.createElement('button');button.type='button';button.textContent=(it?['Rifiuta','Accetta']:['Reject','Accept'])[i];
+  button.style.cssText='margin:10px 4px 0;padding:10px 15px;border:0;border-radius:8px;color:white;background:#004f46;cursor:pointer';
+  button.onclick=()=>{try{localStorage.setItem(key,v)}catch{} panel.hidden=true;if(i)start();else if(active){window['ga-disable-'+id]=true;location.reload()}};
+  panel.append(button);
+ });
+ let saved;try{saved=localStorage.getItem(key)}catch{}
+ if(saved==='granted')start();else if(saved!=='denied')panel.hidden=false;
+});
+</script>
 <meta property="og:title" content="Luca Mirone • The Keyes Company">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lucamirone.com/it/contact/RE/">
