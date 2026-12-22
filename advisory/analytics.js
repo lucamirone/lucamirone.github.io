@@ -6,7 +6,9 @@ try {
   localStorage.getItem("lucamirone-analytics-consent");
 } catch { return; }
 const analyticsConsentKey = "lucamirone-analytics-consent";
-const analyticsMeasurementId = document.documentElement.lang === "it" ? "G-3RNHB3J5TY" : "G-5L3N934J2F";
+const analyticsMeasurementId = "G-TVFMG870PW";
+const reportLabel = "Business Advisory " + document.documentElement.lang.toUpperCase();
+const reportTitle = "Luca Mirone | " + reportLabel + " | " + document.title;
 const analyticsVisitKey = "lucamirone-last-visit";
 const analyticsSessionVisitKey = "lucamirone-session-visit-recorded";
 const analyticsLeadScoreKey = "lucamirone-lead-score";
@@ -39,7 +41,7 @@ function loadGoogleAnalytics() {
   document.head.append(script);
 
   window.gtag("js", new Date());
-  window.gtag("config", analyticsMeasurementId);
+  window.gtag("config", analyticsMeasurementId, {page_title:reportTitle,site_label:reportLabel});
   if (document.documentElement.lang === "en") updateLeadScore("page_view");
 }
 
@@ -58,7 +60,7 @@ function trackAnalyticsEvent(name, parameters = {}) {
   ) return;
   window.gtag("event", name, {
     page_path: window.location.pathname,
-    page_title: document.title,
+    page_title: reportTitle,
     language: document.documentElement.lang || navigator.language,
     ...parameters
   });
