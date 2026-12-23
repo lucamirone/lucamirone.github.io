@@ -119,9 +119,33 @@ function configureIntentTracking() {
   if (document.documentElement.dataset.intentTrackingReady === "true") return;
   document.documentElement.dataset.intentTrackingReady = "true";
 
-  if (document.documentElement.lang === "it") {
+  const italian = document.documentElement.lang === "it";
+  // Count an explicit switch, never a direct visit to an Italian page.
+  if (!italian) {
+    document.querySelector('.switch a[lang="it"]:not([aria-current])')?.addEventListener("click", (event) => {
+      if (event.isTrusted) trackAnalyticsEvent("italian_selected", {method:"language_switch", target_language:"it"});
+    });
+  }
+  // Only an opened dialog qualifies. Links that scroll to this section are separate.
+  const appointment = document.getElementById("appointment");
+  document.getElementById("schedule")?.addEventListener("click", (event) => {
+    if (!event.isTrusted || !appointment?.open) return;
+    if (italian) trackAnalyticsEvent("consultation_click", {method:"scheduler"});
+    else recordLeadSignal("consultation_click", {method:"scheduler"});
+  });
+  if (italian) {
     document.querySelectorAll('a[href$=".vcf"]').forEach(link => {
-      link.addEventListener("click", () => trackAnalyticsEvent("contact_download", {file_name:"luca-mirone-contact.vcf"}));
+      link.addEventListener("click", (event) => {
+        if (!event.isTrusted) return;
+        trackAnalyticsEvent("contact_download", {file_name:"luca-mirone-contact.vcf"});
+        trackAnalyticsEvent("vcard_download", {method:"vcard"});
+      });
+    });
+    document.addEventListener("click", (event) => {
+      if (!event.isTrusted) return;
+      const protocol = event.target.closest?.("a[href]")?.protocol;
+      if (protocol === "tel:") trackAnalyticsEvent("phone_click", {method:"phone"});
+      if (protocol === "mailto:") trackAnalyticsEvent("email_click", {method:"email"});
     });
     return;
   }
@@ -151,7 +175,7 @@ function configureIntentTracking() {
     if (href.startsWith("tel:")) recordLeadSignal("phone_click", parameters);
     if (href.includes("linkedin.com")) recordLeadSignal("linkedin_click", parameters);
     if (href.endsWith(".vcf")) recordLeadSignal("vcard_download", parameters);
-    if (link.id === "schedule" || href === "#consultation") recordLeadSignal("consultation_click", parameters);
+    if (href === "#consultation") trackAnalyticsEvent("consultation_link_click", parameters);
     if (href === "#consultation" || href.startsWith("mailto:") || href.startsWith("tel:")) {
       trackAnalyticsEvent("contact_click", { ...parameters, link_type: href.split(":")[0] || "anchor" });
     }

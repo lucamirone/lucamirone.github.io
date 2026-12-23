@@ -26,7 +26,7 @@ document.addEventListener('DOMContentLoaded',function(){
   const script=document.createElement('script');script.async=true;script.src='https://www.googletagmanager.com/gtag/js?id='+id;document.head.append(script);
   document.addEventListener('click',e=>{
    const a=e.target.closest('a');if(!a||a.hasAttribute('lang'))return;
-   const name=a.protocol==='tel:'?'phone_click':a.hostname==='wa.me'?'whatsapp_click':a.protocol==='sms:'?'sms_click':a.protocol==='mailto:'?'email_click':a.hasAttribute('download')?'vcard_download':a.hostname==='lucamirone.keyes.com'?'property_search_click':a.hostname==='www.linkedin.com'?'linkedin_click':a.pathname==='/it/contact/RE/'?'real_estate_card_click':a.pathname==='/it/advisory/'?(a.hash==='#schedule'?'consultation_click':'advisory_click'):a.pathname==='/it/contact/'&&location.pathname==='/it/'?'personal_contact_click':'';
+   const name=a.protocol==='tel:'?'phone_click':a.hostname==='wa.me'?'whatsapp_click':a.protocol==='sms:'?'sms_click':a.protocol==='mailto:'?'email_click':a.hasAttribute('download')?'vcard_download':a.hostname==='lucamirone.keyes.com'?'property_search_click':a.hostname==='www.linkedin.com'?'linkedin_click':a.pathname==='/it/contact/RE/'?'real_estate_card_click':a.pathname==='/it/advisory/'?(a.hash==='#schedule'?'consultation_link_click':'advisory_click'):a.pathname==='/it/contact/'&&location.pathname==='/it/'?'personal_contact_click':'';
    if(name)window.gtag('event',name,{...page,send_to:id,method:name.split('_')[0]});
   },true);
  }

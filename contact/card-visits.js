@@ -89,6 +89,11 @@
     document.head.append(script);
     document.addEventListener('click', e => {
       if (!active || choice !== 'granted' || !e.isTrusted) return;
+      const languageLink = e.target.closest?.('.lang a[lang="it"]:not([aria-current])');
+      if (languageLink && !it && languageLink.origin === location.origin && languageLink.pathname === '/it' + path) {
+        tag('event','italian_selected',{...page,send_to:measurement,method:'language_switch',target_language:'it'});
+        return;
+      }
       const a = e.target.closest?.('nav a');
       if (!a) return;
       const route = it ? a.pathname.replace(/^\/it\//,'/') : a.pathname;
@@ -96,9 +101,10 @@
         a.protocol === 'sms:' ? 'sms_click' : a.protocol === 'mailto:' ? 'email_click' :
         a.hasAttribute('download') ? 'vcard_download' :
         a.hostname === 'lucamirone.keyes.com' ? 'property_search_click' :
+        a.hostname === 'www.instagram.com' && a.pathname === '/lucamirone.realestate/' ? 'instagram_click' :
         a.hostname === 'www.linkedin.com' ? 'linkedin_click' :
         route === '/contact/RE/' ? 'real_estate_card_click' :
-        route === '/advisory/' ? (a.hash === '#schedule' ? 'consultation_click' : 'advisory_click') : '';
+        route === '/advisory/' ? (a.hash === '#schedule' ? 'consultation_link_click' : 'advisory_click') : '';
       if (event) tag('event',event,{...page,send_to:measurement,method:event.split('_')[0]});
     }, true);
   }

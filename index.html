@@ -24,8 +24,16 @@ document.addEventListener('DOMContentLoaded',function(){
   window.gtag('config',id,{...page,allow_google_signals:false,allow_ad_personalization_signals:false});
   const script=document.createElement('script');script.async=true;script.src='https://www.googletagmanager.com/gtag/js?id='+id;document.head.append(script);
   document.addEventListener('click',e=>{
-   const a=e.target.closest('a');if(!a||a.hasAttribute('lang'))return;
-   const name=a.protocol==='tel:'?'phone_click':a.hostname==='wa.me'?'whatsapp_click':a.protocol==='sms:'?'sms_click':a.protocol==='mailto:'?'email_click':a.hasAttribute('download')?'vcard_download':a.hostname==='lucamirone.keyes.com'?'property_search_click':a.hostname==='www.linkedin.com'?'linkedin_click':a.pathname==='/contact/RE/'?'real_estate_card_click':a.pathname==='/advisory/'?(a.hash==='#schedule'?'consultation_click':'advisory_click'):a.pathname==='/contact/'&&location.pathname==='/'?'personal_contact_click':'';
+   const a=e.target.closest('a');
+   if(!a)return;
+   if(a.hasAttribute('lang')){
+    if(e.isTrusted && !it && a.matches('.langs a[lang="it"]:not([aria-current])') &&
+       a.origin===location.origin && a.pathname==='/it/' && localStorage.getItem(key)==='granted'){
+     window.gtag('event','italian_selected',{...page,send_to:id,method:'language_switch',target_language:'it'});
+    }
+    return;
+   }
+   const name=a.protocol==='tel:'?'phone_click':a.hostname==='wa.me'?'whatsapp_click':a.protocol==='sms:'?'sms_click':a.protocol==='mailto:'?'email_click':a.hasAttribute('download')?'vcard_download':a.hostname==='lucamirone.keyes.com'?'property_search_click':a.hostname==='www.linkedin.com'?'linkedin_click':a.pathname==='/contact/RE/'?'real_estate_card_click':a.pathname==='/advisory/'?(a.hash==='#schedule'?'consultation_link_click':'advisory_click'):a.pathname==='/contact/'&&location.pathname==='/'?'personal_contact_click':'';
    if(name)window.gtag('event',name,{...page,send_to:id,method:name.split('_')[0]});
   },true);
  }
