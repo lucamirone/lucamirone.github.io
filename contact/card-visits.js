@@ -10,7 +10,7 @@
   const preference = 'lucamirone-analytics-consent';
   const privateSignal = navigator.globalPrivacyControl === true ||
     navigator.doNotTrack === '1' || window.doNotTrack === '1';
-  const check = location.hash === '#visit-check' || location.hash === '#link-check';
+  const check = ['#visit-check', '#link-check', '#other-check'].includes(location.hash);
   const collector = 'https://script.google.com/macros/s/AKfycbzhkqvdd0d8KGigKpx1HSy620wM5ki5FN3jDaoKWNpnKs28hUBeQJd4qfXsEr5Sv28/exec';
   let choice, counted = false, active = false, installed = false;
   try { choice = localStorage.getItem(preference); } catch {}
@@ -18,11 +18,23 @@
   // Count just a visible navigation to a printed address. Ignore reloads, previews,
   // same-card language changes and back/forward restores. No visitor identifiers.
   const nav = window.performance?.getEntriesByType?.('navigation')?.[0];
-  let switching = false;
-  try {
-    const from = new URL(document.referrer);
-    switching = from.origin === location.origin && (from.pathname === '/it' + path || from.pathname === path);
-  } catch {}
+  // Keep the arrival category on this page only. The first tap uses the same
+  // category even if the visitor changes the fragment or the tab loses focus.
+  function arrival() {
+    if (document.referrer) {
+      try {
+        const from = new URL(document.referrer);
+        const own = ['lucamirone.com', 'www.lucamirone.com'].includes(from.hostname);
+        if (own && (from.pathname === '/it' + path || from.pathname === path)) return 'switch';
+        return own ? 'site' : 'other';
+      } catch { return 'other'; }
+    }
+    // Links on LucaMirone.com use #site even where the referrer is suppressed.
+    if (location.hash === '#site' || location.hash === '#link-check') return 'site';
+    if (location.search || (location.hash && location.hash !== '#visit-check')) return 'other';
+    return 'direct';
+  }
+  const source = arrival();
   // Send only a fixed event and the card name. No contact data, page URL, referrer,
   // visitor ID, or cookies. The contact download never waits for a counter response.
   function record(event) {
@@ -35,11 +47,10 @@
   }
   function countOpen() {
     if (!card || counted || privateSignal || choice === 'denied' || window.top !== window.self ||
-        switching || nav?.type === 'reload' || nav?.type === 'back_forward' ||
+        source === 'switch' || nav?.type === 'reload' || nav?.type === 'back_forward' ||
         document.prerendering || document.visibilityState !== 'visible') return;
     counted = true;
-    const linked = document.referrer || location.search || (location.hash && location.hash !== '#visit-check');
-    record(linked ? 'link' : 'direct');
+    record('open_' + source);
   }
 
   // The first Save tap on an eligible open also counts the visit once. Additional
@@ -52,7 +63,7 @@
     if (!a || a.origin !== location.origin ||
         a.pathname !== (realEstate ? '/contact/RE/Luca-Mirone-Real-Estate.vcf' : '/luca-mirone-contact.vcf')) return;
     countOpen();
-    record(counted && !tapped ? 'save_first' : 'save_extra');
+    record(counted && !tapped ? 'first_' + source : 'save_extra');
     tapped = true;
   }, true);
 
